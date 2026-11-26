@@ -23,18 +23,23 @@ def reject(message):
     raise SystemExit(message)
 
 
-def validate_forecast(raw):
-    """Run the bounty gate over the forecast; return the cleaned text.
+def check_shape(text):
+    """Run the bounty gate over the cleaned forecast text.
 
     The gate: 1 to LIMIT characters, not blank, a single line.
     """
-    text = raw.strip()
     if not text:
         reject("forecast is empty or only whitespace")
     if "\n" in text or "\r" in text:
         reject("forecast must fit on one line")
     if len(text) > LIMIT:
         reject(f"forecast is {len(text)} characters, over the {LIMIT} limit")
+
+
+def validate_forecast(raw):
+    """Clean the forecast and run the bounty gate; return the cleaned text."""
+    text = raw.strip()
+    check_shape(text)
     return text
 
 
